@@ -1,234 +1,88 @@
-import React from 'react'
-import {
-  CRow,
-  CCol,
-  CCard,
-  CCardBody,
-  CCardHeader,
-  CTab,
-  CTabContent,
-  CTabList,
-  CTabPanel,
-  CTabs,
-} from '@coreui/react'
-import { DocsComponents, DocsExample } from 'src/components'
+import React, { useState } from 'react'
+import Grid from '@mui/material/Grid'
+import Card from '@mui/material/Card'
+import CardContent from '@mui/material/CardContent'
+import CardHeader from '@mui/material/CardHeader'
+import MuiTabs from '@mui/material/Tabs'
+import Tab from '@mui/material/Tab'
+import Box from '@mui/material/Box'
+import Typography from '@mui/material/Typography'
 
-const Navs = () => {
+const TabPanel = ({ children, value, index }) => (
+  <div role="tabpanel" hidden={value !== index}>
+    {value === index && <Box sx={{ p: 3 }}>{children}</Box>}
+  </div>
+)
+
+const Tabs = () => {
+  const [value1, setValue1] = useState(0)
+  const [value2, setValue2] = useState(0)
+
   return (
-    <CRow>
-      <CCol xs={12}>
-        <DocsComponents href="components/tabs/" />
-        <CCard className="mb-4">
-          <CCardHeader>
-            <strong>React Tabs</strong>
-          </CCardHeader>
-          <CCardBody>
-            <p className="text-body-secondary small">
-              The basic React tabs example uses the <code>variant=&#34;tabs&#34;</code> props to
-              generate a tabbed interface.
-            </p>
-            <DocsExample href="components/tabs/#example">
-              <CTabs activeItemKey="profile">
-                <CTabList variant="tabs">
-                  <CTab itemKey="home">Home</CTab>
-                  <CTab itemKey="profile">Profile</CTab>
-                  <CTab itemKey="contact">Contact</CTab>
-                  <CTab disabled itemKey="disabled">
-                    Disabled
-                  </CTab>
-                </CTabList>
-                <CTabContent>
-                  <CTabPanel className="p-3" itemKey="home">
-                    Home tab content
-                  </CTabPanel>
-                  <CTabPanel className="p-3" itemKey="profile">
-                    Profile tab content
-                  </CTabPanel>
-                  <CTabPanel className="p-3" itemKey="contact">
-                    Contact tab content
-                  </CTabPanel>
-                  <CTabPanel className="p-3" itemKey="disabled">
-                    Disabled tab content
-                  </CTabPanel>
-                </CTabContent>
-              </CTabs>
-            </DocsExample>
-          </CCardBody>
-        </CCard>
-      </CCol>
-      <CCol xs={12}>
-        <CCard className="mb-4">
-          <CCardHeader>
-            <strong>React Tabs</strong> <small>Unstyled</small>
-          </CCardHeader>
-          <CCardBody>
-            <p className="text-body-secondary small">
-              If you don’t provide the <code>variant</code> prop, the component will default to a
-              basic style.
-            </p>
-            <DocsExample href="components/tabs/#unstyled">
-              <CTabs activeItemKey="profile">
-                <CTabList>
-                  <CTab itemKey="home">Home</CTab>
-                  <CTab itemKey="profile">Profile</CTab>
-                  <CTab itemKey="contact">Contact</CTab>
-                  <CTab disabled itemKey="disabled">
-                    Disabled
-                  </CTab>
-                </CTabList>
-                <CTabContent>
-                  <CTabPanel className="p-3" itemKey="home">
-                    Home tab content
-                  </CTabPanel>
-                  <CTabPanel className="p-3" itemKey="profile">
-                    Profile tab content
-                  </CTabPanel>
-                  <CTabPanel className="p-3" itemKey="contact">
-                    Contact tab content
-                  </CTabPanel>
-                  <CTabPanel className="p-3" itemKey="disabled">
-                    Disabled tab content
-                  </CTabPanel>
-                </CTabContent>
-              </CTabs>
-            </DocsExample>
-          </CCardBody>
-        </CCard>
-      </CCol>
-      <CCol xs={12}>
-        <CCard className="mb-4">
-          <CCardHeader>
-            <strong>React Tabs</strong> <small>Pills</small>
-          </CCardHeader>
-          <CCardBody>
-            <p className="text-body-secondary small">
-              Take that same code, but use <code>variant=&#34;pills&#34;</code> instead:
-            </p>
-            <DocsExample href="components/tabs/#unstyled">
-              <CTabs activeItemKey={2}>
-                <CTabList variant="pills">
-                  <CTab aria-controls="home-tab-pane" itemKey={1}>
-                    Home
-                  </CTab>
-                  <CTab aria-controls="profile-tab-pane" itemKey={2}>
-                    Profile
-                  </CTab>
-                  <CTab aria-controls="contact-tab-pane" itemKey={3}>
-                    Contact
-                  </CTab>
-                  <CTab aria-controls="disabled-tab-pane" disabled itemKey={4}>
-                    Disabled
-                  </CTab>
-                </CTabList>
-                <CTabContent>
-                  <CTabPanel className="p-3" aria-labelledby="home-tab-pane" itemKey={1}>
-                    Home tab content
-                  </CTabPanel>
-                  <CTabPanel className="p-3" aria-labelledby="profile-tab-pane" itemKey={2}>
-                    Profile tab content
-                  </CTabPanel>
-                  <CTabPanel className="p-3" aria-labelledby="contact-tab-pane" itemKey={3}>
-                    Contact tab content
-                  </CTabPanel>
-                  <CTabPanel className="p-3" aria-labelledby="disabled-tab-pane" itemKey={4}>
-                    Disabled tab content
-                  </CTabPanel>
-                </CTabContent>
-              </CTabs>
-            </DocsExample>
-          </CCardBody>
-        </CCard>
-      </CCol>
-      <CCol xs={12}>
-        <CCard className="mb-4">
-          <CCardHeader>
-            <strong>React Tabs</strong> <small>Underline</small>
-          </CCardHeader>
-          <CCardBody>
-            <p className="text-body-secondary small">
-              Take that same code, but use <code>variant=&#34;underline&#34;</code> instead:
-            </p>
-            <DocsExample href="components/tabs/#unstyled">
-              <CTabs activeItemKey={2}>
-                <CTabList variant="underline">
-                  <CTab aria-controls="home-tab-pane" itemKey={1}>
-                    Home
-                  </CTab>
-                  <CTab aria-controls="profile-tab-pane" itemKey={2}>
-                    Profile
-                  </CTab>
-                  <CTab aria-controls="contact-tab-pane" itemKey={3}>
-                    Contact
-                  </CTab>
-                  <CTab aria-controls="disabled-tab-pane" disabled itemKey={4}>
-                    Disabled
-                  </CTab>
-                </CTabList>
-                <CTabContent>
-                  <CTabPanel className="py-3" aria-labelledby="home-tab-pane" itemKey={1}>
-                    Home tab content
-                  </CTabPanel>
-                  <CTabPanel className="py-3" aria-labelledby="profile-tab-pane" itemKey={2}>
-                    Profile tab content
-                  </CTabPanel>
-                  <CTabPanel className="py-3" aria-labelledby="contact-tab-pane" itemKey={3}>
-                    Contact tab content
-                  </CTabPanel>
-                  <CTabPanel className="py-3" aria-labelledby="disabled-tab-pane" itemKey={4}>
-                    Disabled tab content
-                  </CTabPanel>
-                </CTabContent>
-              </CTabs>
-            </DocsExample>
-          </CCardBody>
-        </CCard>
-      </CCol>
-      <CCol xs={12}>
-        <CCard className="mb-4">
-          <CCardHeader>
-            <strong>React Tabs</strong> <small>Underline border</small>
-          </CCardHeader>
-          <CCardBody>
-            <p className="text-body-secondary small">
-              Take that same code, but use <code>variant=&#34;underline-border&#34;</code> instead:
-            </p>
-            <DocsExample href="components/tabs/#unstyled">
-              <CTabs activeItemKey={2}>
-                <CTabList variant="underline-border">
-                  <CTab aria-controls="home-tab-pane" itemKey={1}>
-                    Home
-                  </CTab>
-                  <CTab aria-controls="profile-tab-pane" itemKey={2}>
-                    Profile
-                  </CTab>
-                  <CTab aria-controls="contact-tab-pane" itemKey={3}>
-                    Contact
-                  </CTab>
-                  <CTab aria-controls="disabled-tab-pane" disabled itemKey={4}>
-                    Disabled
-                  </CTab>
-                </CTabList>
-                <CTabContent>
-                  <CTabPanel className="py-3" aria-labelledby="home-tab-pane" itemKey={1}>
-                    Home tab content
-                  </CTabPanel>
-                  <CTabPanel className="py-3" aria-labelledby="profile-tab-pane" itemKey={2}>
-                    Profile tab content
-                  </CTabPanel>
-                  <CTabPanel className="py-3" aria-labelledby="contact-tab-pane" itemKey={3}>
-                    Contact tab content
-                  </CTabPanel>
-                  <CTabPanel className="py-3" aria-labelledby="disabled-tab-pane" itemKey={4}>
-                    Disabled tab content
-                  </CTabPanel>
-                </CTabContent>
-              </CTabs>
-            </DocsExample>
-          </CCardBody>
-        </CCard>
-      </CCol>
-    </CRow>
+    <Grid container spacing={3}>
+      <Grid item xs={12} md={6}>
+        <Card>
+          <CardHeader title="Basic Tabs" />
+          <CardContent>
+            <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+              <MuiTabs value={value1} onChange={(e, v) => setValue1(v)}>
+                <Tab label="Home" />
+                <Tab label="Profile" />
+                <Tab label="Contact" />
+              </MuiTabs>
+            </Box>
+            <TabPanel value={value1} index={0}>
+              <Typography>
+                Home tab content. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              </Typography>
+            </TabPanel>
+            <TabPanel value={value1} index={1}>
+              <Typography>
+                Profile tab content. Sed do eiusmod tempor incididunt ut labore.
+              </Typography>
+            </TabPanel>
+            <TabPanel value={value1} index={2}>
+              <Typography>
+                Contact tab content. Ut enim ad minim veniam, quis nostrud exercitation.
+              </Typography>
+            </TabPanel>
+          </CardContent>
+        </Card>
+      </Grid>
+      <Grid item xs={12} md={6}>
+        <Card>
+          <CardHeader title="Scrollable Tabs" />
+          <CardContent>
+            <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+              <MuiTabs
+                value={value2}
+                onChange={(e, v) => setValue2(v)}
+                variant="scrollable"
+                scrollButtons="auto"
+              >
+                <Tab label="Item One" />
+                <Tab label="Item Two" />
+                <Tab label="Item Three" />
+                <Tab label="Item Four" />
+                <Tab label="Item Five" />
+                <Tab label="Item Six" />
+                <Tab label="Item Seven" />
+              </MuiTabs>
+            </Box>
+            <TabPanel value={value2} index={0}>
+              <Typography>Content for Item One</Typography>
+            </TabPanel>
+            <TabPanel value={value2} index={1}>
+              <Typography>Content for Item Two</Typography>
+            </TabPanel>
+            <TabPanel value={value2} index={2}>
+              <Typography>Content for Item Three</Typography>
+            </TabPanel>
+          </CardContent>
+        </Card>
+      </Grid>
+    </Grid>
   )
 }
 
-export default Navs
+export default Tabs
